@@ -37,3 +37,9 @@ Mistakes that AI made in this project, how they were found, and how they were fi
 - What was wrong: requirement 5 was called "Easy and safe to use", and its user story said "quickly and without problems". Nobody can test these words. The two criteria below it were measurable.
 - How it was found: by reading the requirements and asking of each word "how would we test this?".
 - How it was fixed: the title and the user story now say what the page does. The criteria did not change.
+
+## 7. A comment that did not match the code
+
+- What was wrong: the comment above `book` in `rules.js` said "Saves a name in a free slot". The function saves nothing. It returns new appointments, and `storage.js` saves them.
+- How it was found: the explain-hebrew Skill compares each comment with the code before it explains it.
+- How it was fixed: the comment now says "Gives new appointments with the name added to a free slot, or an error message."

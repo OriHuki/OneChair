@@ -93,6 +93,7 @@ function drawDay(appointments) {
 
 // Gives the browser's storage, or null if the browser blocks it.
 // load(null) counts as unreadable and save(null) as not saved, so the owner sees a message.
+// מחזיר את אחסון הדפדפן, או null אם הדפדפן חוסם אותו.
 function getStorage() {
   try {
     return window.localStorage;

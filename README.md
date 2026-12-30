@@ -24,14 +24,15 @@ Expected result: 26 tests pass, 0 fail.
 - `tests/`: the tests (rules, storage, flow).
 - `docs/browser-check.md`: results of the browser checks.
 - `docs/ai-errors.md`: mistakes the AI made, and how they were fixed.
-- `docs/tools.md`: why the MCP server, the Skill and the hook are here, and proof that they ran.
+- `docs/tools.md`: why the MCP server, the Skills and the hook are here, and proof that they ran.
 - `docs/screenshots/`: screenshots from the browser check.
 
 ## Where things are
 
 - Specs: `.kiro/specs/appointments/` (requirements, design, tasks).
 - Steering: `.kiro/steering/`.
-- Skill: `.kiro/skills/trace-check/`. It checks that each criterion has a design row, a task and a test.
+- Skill: `.kiro/skills/explain-hebrew/`. It adds a short Hebrew line under each English comment in the code.
+- Helper Skill: `.kiro/skills/trace-check/`. It checks that each criterion has a design row, a task and a test.
 - Hook: `.kiro/hooks/run-tests.json`. It runs `node --test` when a `.js` file is saved.
 - MCP settings: `.kiro/settings/mcp.json` (Playwright, Microsoft Edge, 360x800 screen).
 
@@ -44,7 +45,7 @@ Expected result: 26 tests pass, 0 fail.
 | Requirements | `.kiro/specs/appointments/requirements.md` |
 | Design | `.kiro/specs/appointments/design.md`, `.kiro/steering/diagrams.md` |
 | Tasks and waves | `.kiro/specs/appointments/tasks.md` |
-| MCP, Skill and hook | `docs/tools.md` |
+| MCP, Skills and hook | `docs/tools.md` |
 | Tests | `tests/`. Each test name starts with the number of its criterion |
 | Links between requirements, design, tasks and tests | Run `node .kiro/skills/trace-check/scripts/trace-check.mjs` |
 | Review of AI output | `docs/ai-errors.md` |

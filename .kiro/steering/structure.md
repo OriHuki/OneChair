@@ -15,3 +15,4 @@ inclusion: always
 - Results of checks and reviews are in docs/.
 - Function names say what they do, in camelCase.
 - Keep functions short.
+- In rules.js, storage.js and app.js, every English comment has a short Hebrew line under it.
