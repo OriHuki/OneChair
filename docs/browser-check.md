@@ -66,3 +66,15 @@ Checks marked "Browser check" in the Testing Strategy table of `.kiro/specs/appo
 | 4.1 | Reloaded the page after booking. | 10:00 still showed `<b>x</b>`. | Passed |
 | 5.1 | Read the layout at a 360 px wide viewport, with one short name booked and then cancelled. | `scrollWidth` was 360, so no horizontal scroll. All 11 buttons and fields were at least 44 px high. A long name was not tried. | Passed, for short names only |
 | 5.2 | Booked the name `<b>x</b>`. | The page showed the text `<b>x</b>`. There were 0 `<b>` elements in the list. | Passed |
+
+## Blocked storage check (task 6)
+
+- Browser: Chromium 159.0.8154.112 (headless), Linux
+- Date: 2026-12-30
+- Page: `index.html` opened from disk as a `file:` address, 360 px wide
+- How: a throwaway script outside the project opened the page and made `window.localStorage` throw a `SecurityError`, as a browser does when storage is blocked.
+
+| Criterion | Before task 6 | After task 6 | Result |
+| --- | --- | --- | --- |
+| 4.3 | No slots and no message | 8 "Free" slots and "Saved data could not be read" | Pass |
+| 4.4 | Could not be tried, because there were no slots | Booking "Dana" showed "Could not save", and all 8 slots stayed "Free" | Pass |

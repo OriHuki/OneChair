@@ -59,6 +59,7 @@ sequenceDiagram
 - Shows all user text with `textContent`, never `innerHTML`.
 - Before every change it calls `load` again, so a second open tab cannot overwrite an appointment.
 - It draws the new day only after `save` returned `true`. If `save` returned `false`, it draws the last saved day and shows "Could not save".
+- `getStorage()` gives the browser's storage, or `null` if the browser blocks it. Then the page still opens and shows "Saved data could not be read", and a booking shows "Could not save".
 - Cancel uses the browser's `confirm` window.
 - On start and on reload it selects today's local date. It does not update at midnight.
 
@@ -81,7 +82,7 @@ One object saved as JSON under the key "onechair". The order is date, then hour,
 | --- | --- | --- |
 | Name is empty or only spaces | "Enter a name" | 2.2 |
 | Slot already has an appointment | "This hour is taken" | 2.3 |
-| Saved data cannot be read | "Saved data could not be read" | 4.3 |
+| Saved data cannot be read, or the browser blocks storage | "Saved data could not be read" | 4.3 |
 | Browser cannot save a change | "Could not save" | 4.4 |
 | Owner declines the cancellation | No message. Nothing changes. | 3.3 |
 
@@ -92,6 +93,13 @@ After "Saved data could not be read", the day is empty. The next booking replace
 **localStorage or a server.** Chosen: localStorage. A server needs hosting, accounts and a network, and the requirements say no server and no accounts. The cost is that the data stays in one browser.
 
 **Plain JavaScript or a framework.** Chosen: plain JavaScript. The page is small, and a framework needs packages and a build step. The cost is that app.js draws the page by hand.
+
+## Security, privacy and operation
+
+- Names are shown with `textContent`, so a name can never run as code.
+- The page sends nothing. There are no accounts, passwords or keys to protect.
+- Names stay in the browser until the owner cancels them or clears the browser data. Anyone who uses that browser can read them.
+- Nothing is deployed. The owner opens index.html from disk. The deployment diagram is in `.kiro/steering/diagrams.md`.
 
 ## Risks
 

@@ -6,7 +6,7 @@ OneChair is a small one-page tool for the owner of a one-person business, such a
 
 Limits: one page, no server, no accounts, one browser. Past dates are allowed. Out of scope: reminders, payments, and booking by customers.
 
-Priority is shown in each requirement title: must or should.
+Priority is shown in each requirement title. Must: OneChair does not solve the problem without it. Should: important, but the problem is solved without it.
 
 ## Glossary
 
@@ -59,17 +59,18 @@ Priority is shown in each requirement title: must or should.
 3. IF the saved data cannot be read, THEN THE SYSTEM SHALL show an empty day and the message "Saved data could not be read".
 4. IF the browser cannot save a change, THEN THE SYSTEM SHALL keep the last saved appointments and show "Could not save".
 
-### Requirement 5: Easy and safe to use (should)
+### Requirement 5: Small screen and plain text (should)
 
-**User Story:** As the owner, I want the page to be easy to use on a small screen and safe, so that I can use it quickly and without problems.
+**User Story:** As the owner, I want the page to fit a small screen and to show every name as plain text, so that I can use it on a phone-sized screen and no name can change the page.
 
 #### Acceptance Criteria
 
 1. WHILE the page is 360 CSS px wide, THE SYSTEM SHALL need no horizontal scrolling and SHALL make every button and field at least 44 px high.
 2. THE SYSTEM SHALL show customer names as plain text.
 
-## Decisions
+## Decisions and assumptions
 
+- Assumption: one owner uses one browser on one computer.
 - Today is the date on the owner's computer. The page does not update by itself at midnight. After a reload it shows today.
 - Spaces at the start and end of a name are removed. There is no maximum length, and a long name wraps.
 - One customer may have several appointments.

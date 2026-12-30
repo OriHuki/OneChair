@@ -1,6 +1,6 @@
-﻿# AI errors
+# AI errors
 
-Mistakes Kiro made in this project, how they were found, and how they were fixed.
+Mistakes that AI made in this project, how they were found, and how they were fixed.
 
 ## 1. Wrong count of criteria
 
@@ -25,3 +25,15 @@ Mistakes Kiro made in this project, how they were found, and how they were fixed
 - What was wrong: Kiro was told not to use the terminal in the MCP check, but used it twice.
 - How it was found: Kiro reported it itself.
 - How it was fixed: nothing had to be fixed, because the two uses changed nothing.
+
+## 5. The page was empty when the browser blocked storage
+
+- What was wrong: `app.js` used `window.localStorage` directly. If the browser blocks storage, that line throws an error before `load` starts. The page then showed no hours and no message, which breaks criterion 4.3. All 26 tests passed, because they use a fake storage.
+- How it was found: by reading the code against criterion 4.3, and then opening the page with storage blocked.
+- How it was fixed: task 6 added `getStorage` to `app.js`. The page now shows 8 "Free" slots and "Saved data could not be read". The check is in `docs/browser-check.md`.
+
+## 6. Words that cannot be measured
+
+- What was wrong: requirement 5 was called "Easy and safe to use", and its user story said "quickly and without problems". Nobody can test these words. The two criteria below it were measurable.
+- How it was found: by reading the requirements and asking of each word "how would we test this?".
+- How it was fixed: the title and the user story now say what the page does. The criteria did not change.

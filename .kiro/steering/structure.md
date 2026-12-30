@@ -12,5 +12,6 @@ inclusion: always
 - rules.js never touches the page or localStorage, so it can be tested alone.
 - Tests are in tests/.
 - Specs are in .kiro/specs/.
+- Results of checks and reviews are in docs/.
 - Function names say what they do, in camelCase.
 - Keep functions short.
