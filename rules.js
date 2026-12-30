@@ -1,7 +1,9 @@
 // The 8 hours of a day, from 09:00 to 16:00.
+// שמונה שעות ביום, מתשע בבוקר עד ארבע אחר הצהריים.
 var HOURS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'];
 
 // Makes a new copy of all appointments, so the original is never changed.
+// יוצר עותק של כל התורים, כך שהמקור לא משתנה.
 function copyAppointments(appointments) {
   var copy = {};
   for (var date in appointments) {
@@ -11,6 +13,7 @@ function copyAppointments(appointments) {
 }
 
 // Gives the 8 slots of a date. Each slot has an hour and a name (null if free).
+// מחזיר שמונה משבצות ליום, עם שעה ושם (או ריק אם פנוי).
 function listSlots(appointments, date) {
   var day = appointments[date] || {};
   return HOURS.map(function (hour) {
@@ -20,6 +23,7 @@ function listSlots(appointments, date) {
 }
 
 // Saves a name in a free slot. Gives the new appointments, or an error message.
+// מחזיר עותק חדש עם השם, או שגיאה אם השם ריק או השעה תפוסה.
 function book(appointments, date, hour, name) {
   var cleanName = String(name).trim();
   if (cleanName === '') {
@@ -36,6 +40,7 @@ function book(appointments, date, hour, name) {
 }
 
 // Removes the appointment of a slot. Removes the date too if it becomes empty.
+// מוחק את התור במשבצת, ומוחק גם את התאריך אם התרוקן.
 function cancel(appointments, date, hour) {
   var updated = copyAppointments(appointments);
   if (updated[date]) {

@@ -1,8 +1,10 @@
 // Connects the page to rules.js and storage.js. Uses the globals they define.
 // The first hour is picked at the start, so a booking always has an hour.
+// מחבר את הדף לקבצים האחרים; בהתחלה נבחרת השעה הראשונה.
 var selectedHour = HOURS[0];
 
 // Gives today's date on the owner's computer as YYYY-MM-DD (local time, not UTC).
+// מחזיר את תאריך היום במחשב, בפורמט שנה-חודש-יום, בשעון מקומי.
 function getTodayText() {
   var now = new Date();
   var month = String(now.getMonth() + 1).padStart(2, '0');
@@ -11,6 +13,7 @@ function getTodayText() {
 }
 
 // Gives the date chosen on the page. Falls back to today if the field is empty.
+// מחזיר את התאריך שנבחר בדף; אם השדה ריק, ממלא את היום.
 function getChosenDate() {
   var field = document.getElementById('date');
   if (field.value === '') {
@@ -20,11 +23,13 @@ function getChosenDate() {
 }
 
 // Shows a message. An empty text clears it.
+// מציג הודעה בדף. טקסט ריק מנקה את ההודעה.
 function showMessage(text) {
   document.getElementById('message').textContent = text;
 }
 
 // Makes the radio button that picks one hour.
+// יוצר כפתור רדיו לבחירת שעה אחת.
 function makeRadio(hour) {
   var radio = document.createElement('input');
   radio.type = 'radio';
@@ -38,6 +43,7 @@ function makeRadio(hour) {
 }
 
 // Makes the label with the hour and the name (or "Free").
+// יוצר תווית עם השעה והשם, או "Free" אם פנוי.
 function makeSlotLabel(slot) {
   var label = document.createElement('label');
   var hour = document.createElement('span');
@@ -53,6 +59,7 @@ function makeSlotLabel(slot) {
 }
 
 // Makes the Cancel button of a taken hour.
+// יוצר כפתור ביטול לשעה תפוסה.
 function makeCancelButton(hour) {
   var button = document.createElement('button');
   button.type = 'button';
@@ -64,6 +71,7 @@ function makeCancelButton(hour) {
 }
 
 // Makes one list item for a slot.
+// יוצר שורה ברשימה למשבצת, עם כפתור ביטול אם היא תפוסה.
 function makeSlotItem(slot) {
   var item = document.createElement('li');
   item.appendChild(makeSlotLabel(slot));
@@ -74,6 +82,7 @@ function makeSlotItem(slot) {
 }
 
 // Draws the 8 slots of the chosen date.
+// מצייר את שמונה המשבצות של התאריך הנבחר.
 function drawDay(appointments) {
   var list = document.getElementById('slots');
   list.textContent = '';
@@ -83,6 +92,7 @@ function drawDay(appointments) {
 }
 
 // Loads again, shows the message if the data is unreadable, and gives the appointments.
+// טוען שוב את התורים, ומציג הודעה אם אי אפשר לקרוא אותם.
 function loadFresh() {
   var result = load(window.localStorage);
   if (result.unreadable) {
@@ -92,6 +102,7 @@ function loadFresh() {
 }
 
 // Saves the new appointments. Draws them only if saved, else draws the last saved day.
+// שומר תורים חדשים ומצייר אותם; אם השמירה נכשלה, מצייר את השמור.
 function saveAndDraw(saved, updated) {
   if (save(window.localStorage, updated)) {
     drawDay(updated);
@@ -103,6 +114,7 @@ function saveAndDraw(saved, updated) {
 }
 
 // Books the chosen hour for the name in the field.
+// מזמין את השעה שנבחרה עבור השם שבשדה.
 function handleBook(event) {
   event.preventDefault();
   showMessage('');
@@ -121,6 +133,7 @@ function handleBook(event) {
 }
 
 // Cancels an appointment after the owner confirms.
+// מבטל תור אחרי שהבעלים מאשר.
 function handleCancel(hour) {
   showMessage('');
   if (!window.confirm('Cancel the appointment at ' + hour + '?')) {
@@ -131,12 +144,14 @@ function handleCancel(hour) {
 }
 
 // Shows the slots again when the owner picks another date.
+// מציג שוב את המשבצות כשהבעלים בוחר תאריך אחר.
 function handleDateChange() {
   showMessage('');
   drawDay(loadFresh());
 }
 
 // Starts the page on today's date.
+// מפעיל את הדף עם תאריך היום.
 function startPage() {
   document.getElementById('date').value = getTodayText();
   document.getElementById('date').addEventListener('change', handleDateChange);
