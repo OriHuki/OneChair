@@ -2,7 +2,7 @@
 
 ## Overview
 
-Five tasks in four waves. Tasks 1 and 2 may be done in any order. Task 3 needs both. Task 4 needs task 3. Task 5 needs task 4. All tasks are done.
+Six tasks in five waves. Tasks 1 and 2 may be done in any order. Task 3 needs both. Task 4 needs task 3. Task 5 needs task 4. Task 6 needs task 5. All tasks are done.
 
 Test names start with the number of their criterion, for example "2.3 keeps the existing appointment". Each test covers the normal case and the error case.
 
@@ -43,6 +43,13 @@ Test names start with the number of their criterion, for example "2.3 keeps the 
   - Done when: `handleCancel` calls `showMessage('')` at its start, and the later call that is no longer needed is removed. No other code changes. `node --test` still passes. The browser check of 3.3 is repeated with "This hour is taken" on the screen before the decline, and the new result is added to docs/browser-check.md with the date. The old finding is kept.
   - _Requirements: 3.3_
 
+- [x] 6. Show a message when the browser blocks storage
+  - Files: app.js, tests/storage.test.js, docs/browser-check.md
+  - Criteria: 4.3, 4.4
+  - Depends on: task 5
+  - Done when: `getStorage` in app.js gives `null` when the browser blocks localStorage. The page then shows 8 "Free" slots and "Saved data could not be read", and a booking shows "Could not save". The tests of 4.3 and 4.4 also cover `load(null)` and `save(null)`. The browser check is added to docs/browser-check.md with the date.
+  - _Requirements: 4.3, 4.4_
+
 ## Notes
 
 - rules.js and storage.js must load with a normal script tag and also work with `require` in tests, so they export only when `module` exists.
@@ -56,7 +63,8 @@ Test names start with the number of their criterion, for example "2.3 keeps the 
   { "id": 0, "tasks": ["1", "2"] },
   { "id": 1, "tasks": ["3"] },
   { "id": 2, "tasks": ["4"] },
-  { "id": 3, "tasks": ["5"] }
+  { "id": 3, "tasks": ["5"] },
+  { "id": 4, "tasks": ["6"] }
 ]
 }
 ```

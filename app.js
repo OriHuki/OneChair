@@ -82,9 +82,19 @@ function drawDay(appointments) {
   });
 }
 
+// Gives the browser's storage, or null if the browser blocks it.
+// load(null) counts as unreadable and save(null) as not saved, so the owner sees a message.
+function getStorage() {
+  try {
+    return window.localStorage;
+  } catch (error) {
+    return null;
+  }
+}
+
 // Loads again, shows the message if the data is unreadable, and gives the appointments.
 function loadFresh() {
-  var result = load(window.localStorage);
+  var result = load(getStorage());
   if (result.unreadable) {
     showMessage('Saved data could not be read');
   }
@@ -93,7 +103,7 @@ function loadFresh() {
 
 // Saves the new appointments. Draws them only if saved, else draws the last saved day.
 function saveAndDraw(saved, updated) {
-  if (save(window.localStorage, updated)) {
+  if (save(getStorage(), updated)) {
     drawDay(updated);
     return true;
   }

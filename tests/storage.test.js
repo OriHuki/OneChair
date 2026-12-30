@@ -35,6 +35,8 @@ test('4.3 load gives unreadable true for a value that is not an object', () => {
 
 test('4.3 load gives an empty day and unreadable true when the storage throws', () => {
   assert.deepStrictEqual(load(makeThrowingStorage()), { appointments: {}, unreadable: true });
+  // app.js passes null when the browser blocks storage.
+  assert.deepStrictEqual(load(null), { appointments: {}, unreadable: true });
 });
 
 test('4.1 saves and loads again', () => {
@@ -61,4 +63,5 @@ test('4.4 save returns false and keeps the last saved data when the storage thro
 
 test('4.4 save returns false when the storage always throws', () => {
   assert.strictEqual(save(makeThrowingStorage(), {}), false);
+  assert.strictEqual(save(null, {}), false);
 });
