@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneChair</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>OneChair</h1>
+
+    <label for="date">Date</label>
+    <input type="date" id="date">
+
+    <p id="message" role="status"></p>
+
+    <form id="bookForm">
+      <label for="name">Customer name (first name or nickname)</label>
+      <input type="text" id="name" autocomplete="off">
+
+      <ul id="slots"></ul>
+
+      <button type="submit">Book</button>
+    </form>
+  </main>
+
+  <script src="rules.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

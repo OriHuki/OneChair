@@ -1,0 +1,3 @@
+.playwright-mcp/
+.kiro/hooks/run-tests.log
+tasks.meta.json
